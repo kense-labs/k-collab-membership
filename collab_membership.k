@@ -1,7 +1,7 @@
 namespace collab_membership;
 
 import std;
-import .internal.core;
+import .internal.collab_membership_core;
 
 struct Team {
     max_seats: i64     = 4,
@@ -32,7 +32,7 @@ fn add_member(team: Team&, uid: i64, expected_ver: i64) -> MemberResult {
     if expected_ver != team.version {
         return MemberResult { ok: false, rc: 2, member_count: team.count, new_version: team.version };
     }
-    if core::has_uid(team.uids[..], team.count, uid) {
+    if collab_membership_core::has_uid(team.uids[..], team.count, uid) {
         return MemberResult { ok: false, rc: 3, member_count: team.count, new_version: team.version };
     }
     if team.count >= team.max_seats || team.count >= 16 {

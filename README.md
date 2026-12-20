@@ -1,6 +1,6 @@
 # k-collab-membership
 
-K1902 · 团队成员关系 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1902 · 团队成员关系 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 团队成员关系管理与乐观锁版本控制，防止重复添加成员、越界超出席位上限或过期版本写入。
 
@@ -11,7 +11,7 @@ K1902 · 团队成员关系 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import collab_membership;`：
 
 ```sh
-k add kense-labs/k-collab-membership --version "^0.1.0"
+k add kense-labs/k-collab-membership --version "^0.1.1"
 k lock
 k audit
 ```

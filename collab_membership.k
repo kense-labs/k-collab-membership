@@ -17,7 +17,7 @@ struct MemberResult {
     new_version:  i64  = 0,
 }
 
-fn membership_diagnostic(rc: i64) -> const u8[:] {
+inline fn membership_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_user_id"; }
     if rc == 2 { return "stale_team_version"; }
@@ -25,7 +25,7 @@ fn membership_diagnostic(rc: i64) -> const u8[:] {
     return "team_seat_limit_reached";
 }
 
-fn add_member(team: Team&, uid: i64, expected_ver: i64) -> MemberResult {
+inline fn add_member(team: Team&, uid: i64, expected_ver: i64) -> MemberResult {
     if uid <= 0 {
         return MemberResult { ok: false, rc: 1, member_count: team.count, new_version: team.version };
     }
@@ -38,7 +38,7 @@ fn add_member(team: Team&, uid: i64, expected_ver: i64) -> MemberResult {
     if team.count >= team.max_seats || team.count >= 16 {
         return MemberResult { ok: false, rc: 4, member_count: team.count, new_version: team.version };
     }
-    team.uids[team.count] = uid;
+    team.uids[team.count & 15] = uid;
     team.count += 1;
     team.version += 1;
     return MemberResult { ok: true, rc: 0, member_count: team.count, new_version: team.version };
